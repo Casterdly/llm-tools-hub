@@ -68,6 +68,7 @@ class BundleInstaller:
                 tool_vars.update(extra_vars[tool_id])
             print(f"--- {tool.name} ({tool_id}) ---")
             result = self.installer.install(tool, target=target, **tool_vars)
+            print(f"  {result}")
             results.append(result)
             print()
 
