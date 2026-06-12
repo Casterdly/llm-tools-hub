@@ -7,7 +7,9 @@ from typing import Optional
 
 from .catalog import load_catalog
 
-SITE_DIR = Path(__file__).resolve().parent.parent / "site"
+ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = ROOT / "site"
+DOCS_DIR = ROOT / "docs"
 
 
 HTML_TEMPLATE = """<!DOCTYPE html>
@@ -157,4 +159,7 @@ def generate_site(out_dir: Optional[Path] = None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     index = out / "index.html"
     index.write_text(html)
+    if out == SITE_DIR:
+        DOCS_DIR.mkdir(parents=True, exist_ok=True)
+        (DOCS_DIR / "index.html").write_text(html)
     return index
