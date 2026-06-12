@@ -4,10 +4,18 @@ set -euo pipefail
 
 GH="${GH:-/opt/homebrew/bin/gh}"
 USER="${GITHUB_USER:-connorteskey}"
+TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
 
 if ! "$GH" auth status &>/dev/null; then
-  echo "Not logged in. Run: gh auth login"
-  exit 1
+  if [[ -n "$TOKEN" ]]; then
+    echo "→ Authenticating gh with GH_TOKEN/GITHUB_TOKEN..."
+    echo "$TOKEN" | "$GH" auth login --with-token
+  else
+    echo "Not logged in. Run one of:"
+    echo "  gh auth login"
+    echo "  GH_TOKEN=ghp_xxx bash scripts/push-to-github.sh"
+    exit 1
+  fi
 fi
 
 echo "=== Pushing llm-tools-hub ==="

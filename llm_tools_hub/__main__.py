@@ -74,6 +74,10 @@ def cmd_publish(args: argparse.Namespace) -> None:
         print(f"Created draft: {path}")
         print(f"Edit it, then: python -m llm_tools_hub publish {path}")
         return
+    if not args.file:
+        print("Usage: python -m llm_tools_hub publish <submission.yaml>")
+        print("   or: python -m llm_tools_hub publish --scaffold mcp-my-tool --name \"My Tool\"")
+        sys.exit(1)
     draft = load_draft(Path(args.file))
     out = scaffold_submission(draft)
     print(f"\n✓ Submission package: {out}")

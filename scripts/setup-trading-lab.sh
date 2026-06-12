@@ -11,8 +11,12 @@ echo "  repo:  $REPO_URL"
 echo "  dir:   $INSTALL_DIR"
 
 if [[ -d "$INSTALL_DIR/.git" ]]; then
-  echo "→ Pulling latest..."
-  git -C "$INSTALL_DIR" pull --ff-only || true
+  if git -C "$INSTALL_DIR" remote get-url origin &>/dev/null; then
+    echo "→ Pulling latest..."
+    git -C "$INSTALL_DIR" pull --ff-only || true
+  else
+    echo "→ Using local repo (no remote configured)"
+  fi
 elif [[ -d "$INSTALL_DIR" ]]; then
   echo "Directory exists but is not a git repo: $INSTALL_DIR"
   exit 1
