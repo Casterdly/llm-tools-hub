@@ -1,0 +1,240 @@
+# Open-source LLM tools catalog — MCP servers, skills, and plugins.
+# Browse at site/index.html or: python -m llm_tools_hub list
+
+version: 1
+updated: "2026-06-12"
+
+tools:
+  - id: mcp-filesystem
+    name: Filesystem MCP
+    type: mcp
+    license: MIT
+    description: Read, write, and search files in allowed directories. Essential local-first tool.
+    repo: https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem
+    tags: [files, local, essential]
+    targets: [grok, cursor, claude, openai]
+    install:
+      method: npx
+      package: "@modelcontextprotocol/server-filesystem"
+      requires: [node]
+    grok:
+      command: 'grok mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem {{path}}'
+    cursor:
+      command: 'npx -y @modelcontextprotocol/server-filesystem {{path}}'
+    env: []
+
+  - id: mcp-memory
+    name: Memory MCP
+    type: mcp
+    license: MIT
+    description: Persistent key-value memory across LLM sessions. Build agent context over time.
+    repo: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+    tags: [memory, local, essential]
+    targets: [grok, cursor, claude]
+    install:
+      method: npx
+      package: "@modelcontextprotocol/server-memory"
+      requires: [node]
+    grok:
+      command: "grok mcp add memory -- npx -y @modelcontextprotocol/server-memory"
+    cursor:
+      command: "npx -y @modelcontextprotocol/server-memory"
+
+  - id: mcp-sqlite
+    name: SQLite MCP
+    type: mcp
+    license: MIT
+    description: Query and inspect SQLite databases with natural language.
+    repo: https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite
+    tags: [database, sql, local]
+    targets: [grok, cursor, claude]
+    install:
+      method: npx
+      package: "@modelcontextprotocol/server-sqlite"
+      requires: [node]
+    grok:
+      command: 'grok mcp add sqlite -- npx -y @modelcontextprotocol/server-sqlite {{db_path}}'
+    cursor:
+      command: 'npx -y @modelcontextprotocol/server-sqlite {{db_path}}'
+
+  - id: mcp-fetch
+    name: Fetch MCP
+    type: mcp
+    license: MIT
+    description: Fetch web pages and convert to markdown for LLM consumption.
+    repo: https://github.com/modelcontextprotocol/servers/tree/main/src/fetch
+    tags: [web, research]
+    targets: [grok, cursor, claude]
+    install:
+      method: npx
+      package: "@modelcontextprotocol/server-fetch"
+      requires: [node]
+    grok:
+      command: "grok mcp add fetch -- npx -y @modelcontextprotocol/server-fetch"
+    cursor:
+      command: "npx -y @modelcontextprotocol/server-fetch"
+
+  - id: mcp-brave-search
+    name: Brave Search MCP
+    type: mcp
+    license: MIT
+    description: Web search via Brave Search API. Requires free API key.
+    repo: https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search
+    tags: [web, search, api-key]
+    targets: [grok, cursor, claude]
+    install:
+      method: npx
+      package: "@modelcontextprotocol/server-brave-search"
+      requires: [node]
+    grok:
+      command: "grok mcp add brave -e BRAVE_API_KEY={{api_key}} -- npx -y @modelcontextprotocol/server-brave-search"
+    cursor:
+      command: "npx -y @modelcontextprotocol/server-brave-search"
+    env:
+      - name: BRAVE_API_KEY
+        required: true
+        url: https://brave.com/search/api/
+
+  - id: mcp-puppeteer
+    name: Puppeteer MCP
+    type: mcp
+    license: MIT
+    description: Browser automation — navigate pages, screenshot, interact with DOM.
+    repo: https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer
+    tags: [browser, automation]
+    targets: [grok, cursor, claude]
+    install:
+      method: npx
+      package: "@modelcontextprotocol/server-puppeteer"
+      requires: [node]
+    grok:
+      command: "grok mcp add puppeteer -- npx -y @modelcontextprotocol/server-puppeteer"
+    cursor:
+      command: "npx -y @modelcontextprotocol/server-puppeteer"
+
+  - id: mcp-github
+    name: GitHub MCP
+    type: mcp
+    license: MIT
+    description: Issues, PRs, code search, and repo management via GitHub API.
+    repo: https://github.com/github/github-mcp-server
+    tags: [git, github, dev]
+    targets: [grok, cursor, claude]
+    install:
+      method: docker
+      image: ghcr.io/github/github-mcp-server
+      requires: [docker]
+    grok:
+      command: 'grok mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN={{token}} -- docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server'
+    env:
+      - name: GITHUB_PERSONAL_ACCESS_TOKEN
+        required: true
+        url: https://github.com/settings/tokens
+
+  - id: mcp-sequential-thinking
+    name: Sequential Thinking MCP
+    type: mcp
+    license: MIT
+    description: Structured step-by-step reasoning tool for complex problem decomposition.
+    repo: https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking
+    tags: [reasoning, planning]
+    targets: [grok, cursor, claude]
+    install:
+      method: npx
+      package: "@modelcontextprotocol/server-sequential-thinking"
+      requires: [node]
+    grok:
+      command: "grok mcp add thinking -- npx -y @modelcontextprotocol/server-sequential-thinking"
+    cursor:
+      command: "npx -y @modelcontextprotocol/server-sequential-thinking"
+
+  - id: skill-docx
+    name: Word Document Skill
+    type: skill
+    license: Proprietary-bundle
+    description: Create, read, and edit .docx files with professional formatting.
+    repo: https://github.com/anthropics/skills
+    tags: [documents, office]
+    targets: [grok, cursor]
+    install:
+      method: skill
+      source: bundled:docx
+    grok:
+      command: "llm-tools install skill-docx --target grok"
+
+  - id: skill-xlsx
+    name: Spreadsheet Skill
+    type: skill
+    license: Proprietary-bundle
+    description: Read, edit, and create spreadsheets (.xlsx, .csv). Formulas and charts.
+    repo: https://github.com/anthropics/skills
+    tags: [documents, data, office]
+    targets: [grok, cursor]
+    install:
+      method: skill
+      source: bundled:xlsx
+    grok:
+      command: "llm-tools install skill-xlsx --target grok"
+
+  - id: skill-pptx
+    name: Presentation Skill
+    type: skill
+    license: Proprietary-bundle
+    description: Build and edit PowerPoint decks (.pptx).
+    repo: https://github.com/anthropics/skills
+    tags: [documents, office]
+    targets: [grok, cursor]
+    install:
+      method: skill
+      source: bundled:pptx
+    grok:
+      command: "llm-tools install skill-pptx --target grok"
+
+  - id: cli-ollama
+    name: Ollama
+    type: cli
+    license: MIT
+    description: Run open-source LLMs locally. Plug into Grok, Cursor, or any OpenAI-compatible client.
+    repo: https://github.com/ollama/ollama
+    tags: [llm, local, essential]
+    targets: [grok, cursor, openai-compatible]
+    install:
+      method: brew
+      package: ollama
+      requires: [macos]
+    grok:
+      command: "brew install ollama && ollama serve"
+    docs: https://github.com/ollama/ollama/blob/main/docs/api.md
+
+  - id: plugin-jarvis-sidecar
+    name: Jarvis Mac Sidecar
+    type: plugin
+    license: MIT
+    description: FastAPI file server for remote LLM agents to read/write Mac files over Tailscale.
+    repo: local:jarvis-sidecar
+    tags: [files, remote, jarvis, local]
+    targets: [custom-agent]
+    install:
+      method: git
+      path: jarvis-sidecar
+      requires: [python]
+    grok:
+      command: "cd jarvis-sidecar && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt"
+
+  - id: skill-trading-lab
+    name: Trading Strategy Lab
+    type: skill
+    license: MIT
+    description: Rule-based perp strategy exploration — YAML rules, RSI/volume/VP pattern search, walk-forward validation, paper trading with venue friction.
+    repo: local:trading-strategy-claud
+    tags: [trading, backtest, research, perps, essential]
+    targets: [grok, cursor]
+    install:
+      method: skill
+      source: repo:trading-lab
+      requires: [python]
+    grok:
+      command: "python -m llm_tools_hub install skill-trading-lab --target grok"
+    cursor:
+      command: "python -m llm_tools_hub install skill-trading-lab --target cursor"
+    docs: "Clone Trading stratagy claud, then use skill for run.py commands."

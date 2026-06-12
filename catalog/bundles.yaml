@@ -1,0 +1,39 @@
+# Install bundles — groups of tools to set up together.
+bundles:
+  essentials:
+    name: LLM Agent Essentials
+    description: Minimum viable local-first stack — files, memory, web fetch.
+    tools:
+      - mcp-filesystem
+      - mcp-memory
+      - mcp-fetch
+    vars:
+      mcp-filesystem:
+        path: "{{home}}"
+
+  research:
+    name: Research Stack
+    description: Essentials plus search and structured reasoning.
+    tools:
+      - mcp-filesystem
+      - mcp-memory
+      - mcp-fetch
+      - mcp-brave-search
+      - mcp-sequential-thinking
+    vars:
+      mcp-filesystem:
+        path: "{{home}}"
+
+  dev:
+    name: Developer Stack
+    description: Files, memory, GitHub, and SQLite for coding agents.
+    tools:
+      - mcp-filesystem
+      - mcp-memory
+      - mcp-github
+      - mcp-sqlite
+    vars:
+      mcp-filesystem:
+        path: "{{home}}"
+      mcp-sqlite:
+        db_path: "{{home}}/.llm-tools/data.db"
