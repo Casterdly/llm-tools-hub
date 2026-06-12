@@ -318,6 +318,78 @@
     "docs": null
   },
   {
+    "id": "mcp-postgres",
+    "name": "PostgreSQL MCP",
+    "type": "mcp",
+    "description": "Query PostgreSQL databases \u2014 schemas, SQL, read-only or read-write modes.",
+    "license": "MIT",
+    "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/postgres",
+    "tags": [
+      "database",
+      "sql",
+      "postgres"
+    ],
+    "targets": [
+      "grok",
+      "cursor",
+      "claude"
+    ],
+    "install": {
+      "method": "npx",
+      "package": "@modelcontextprotocol/server-postgres",
+      "requires": [
+        "node"
+      ]
+    },
+    "grok": {
+      "command": "grok mcp add postgres -e DATABASE_URL={{database_url}} -- npx -y @modelcontextprotocol/server-postgres {{database_url}}"
+    },
+    "cursor": {
+      "command": "npx -y @modelcontextprotocol/server-postgres {{database_url}}"
+    },
+    "env": [
+      {
+        "name": "DATABASE_URL",
+        "required": true,
+        "url": "postgresql://user:pass@localhost:5432/dbname"
+      }
+    ],
+    "docs": null
+  },
+  {
+    "id": "mcp-docker",
+    "name": "Docker MCP",
+    "type": "mcp",
+    "description": "Manage Docker containers, images, and logs from LLM agents.",
+    "license": "MIT",
+    "repo": "https://github.com/ckreiling/mcp-server-docker",
+    "tags": [
+      "docker",
+      "devops",
+      "containers"
+    ],
+    "targets": [
+      "grok",
+      "cursor"
+    ],
+    "install": {
+      "method": "npx",
+      "package": "mcp-server-docker",
+      "requires": [
+        "node",
+        "docker"
+      ]
+    },
+    "grok": {
+      "command": "grok mcp add docker -- npx -y mcp-server-docker"
+    },
+    "cursor": {
+      "command": "npx -y mcp-server-docker"
+    },
+    "env": [],
+    "docs": null
+  },
+  {
     "id": "mcp-sequential-thinking",
     "name": "Sequential Thinking MCP",
     "type": "mcp",
@@ -490,18 +562,50 @@
     "docs": null
   },
   {
-    "id": "skill-trading-lab",
+    "id": "plugin-trading-lab",
     "name": "Trading Strategy Lab",
-    "type": "skill",
-    "description": "Rule-based perp strategy exploration \u2014 YAML rules, RSI/volume/VP pattern search, walk-forward validation, paper trading with venue friction.",
+    "type": "plugin",
+    "description": "Full perp strategy research platform \u2014 YAML rules, pattern search (RSI/volume/VP), walk-forward validation, paper trading with venue friction.",
     "license": "MIT",
-    "repo": "local:trading-strategy-claud",
+    "repo": "https://github.com/connorteskey/perp-strategy-lab",
     "tags": [
       "trading",
       "backtest",
       "research",
-      "perps",
-      "essential"
+      "perps"
+    ],
+    "targets": [
+      "grok",
+      "cursor"
+    ],
+    "install": {
+      "method": "script",
+      "script": "scripts/setup-trading-lab.sh",
+      "requires": [
+        "python",
+        "git"
+      ]
+    },
+    "grok": {
+      "command": "bash scripts/setup-trading-lab.sh"
+    },
+    "cursor": {
+      "command": "bash scripts/setup-trading-lab.sh"
+    },
+    "env": [],
+    "docs": null
+  },
+  {
+    "id": "skill-trading-lab",
+    "name": "Trading Strategy Lab (skill only)",
+    "type": "skill",
+    "description": "Grok skill for the trading lab \u2014 install after plugin-trading-lab setup.",
+    "license": "MIT",
+    "repo": "https://github.com/connorteskey/perp-strategy-lab",
+    "tags": [
+      "trading",
+      "backtest",
+      "skill"
     ],
     "targets": [
       "grok",
@@ -521,7 +625,7 @@
       "command": "python -m llm_tools_hub install skill-trading-lab --target cursor"
     },
     "env": [],
-    "docs": "Clone Trading stratagy claud, then use skill for run.py commands."
+    "docs": null
   }
 ];
     const grid = document.getElementById('grid');

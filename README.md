@@ -84,17 +84,27 @@ grok mcp add memory -- npx -y @modelcontextprotocol/server-memory
 ## Publish to GitHub
 
 ```bash
-cd llm-tools-hub
-git init
-git add .
-git commit -m "Initial release: LLM tools catalog"
-# Create repo at github.com/new (name: llm-tools-hub), then:
-git remote add origin https://github.com/YOUR_USER/llm-tools-hub.git
-git branch -M main
-git push -u origin main
+gh auth login   # one-time
+bash scripts/push-to-github.sh
 ```
 
-Enable **GitHub Pages** on the `main` branch, folder `/site`, to host the browse page publicly.
+This creates `connorteskey/llm-tools-hub` and `connorteskey/perp-strategy-lab`, pushes both, and enables GitHub Pages via Actions.
+
+Live catalog: `https://connorteskey.github.io/llm-tools-hub/`
+
+## Submit a new tool (publish workflow)
+
+```bash
+# 1. Create a draft
+python -m llm_tools_hub publish --scaffold mcp-my-tool --name "My Tool"
+
+# 2. Edit submissions/mcp-my-tool.yaml
+
+# 3. Generate PR package
+python -m llm_tools_hub publish submissions/mcp-my-tool.yaml
+
+# 4. Append tool_entry.yaml to catalog/tools.yaml, open PR
+```
 
 ## Project layout
 

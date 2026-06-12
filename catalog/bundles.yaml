@@ -26,12 +26,14 @@ bundles:
 
   dev:
     name: Developer Stack
-    description: Files, memory, GitHub, and SQLite for coding agents.
+    description: Files, memory, GitHub, SQLite, Postgres, and Docker for coding agents.
     tools:
       - mcp-filesystem
       - mcp-memory
       - mcp-github
       - mcp-sqlite
+      - mcp-postgres
+      - mcp-docker
     vars:
       mcp-filesystem:
         path: "{{home}}"

@@ -1,0 +1,14 @@
+id: mcp-example
+name: Example Tool
+type: mcp
+license: MIT
+description: 'TODO: describe what this tool does'
+repo: https://github.com/ORG/REPO
+tags:
+- todo
+targets:
+- grok
+- cursor
+install_method: npx
+install_package: '@scope/package'
+grok_command: grok mcp add example -- npx -y @scope/package

@@ -28,7 +28,22 @@ class Installer:
             return self._run_or_print(tool.install_command(target, **vars))
         if method == "git":
             return self._install_git(tool)
+        if method == "script":
+            return self._install_script(tool)
         return tool.install_command(target, **vars)
+
+    def _install_script(self, tool: Tool) -> str:
+        script = tool.install.get("script", "")
+        hub = Path(__file__).resolve().parent.parent
+        path = hub / script
+        if not path.exists():
+            raise FileNotFoundError(f"Setup script not found: {path}")
+        cmd = f"bash {path}"
+        if self.dry_run:
+            return f"Would run: {cmd}"
+        print(f"\n→ Running setup script:\n  {cmd}\n")
+        subprocess.run(["bash", str(path)], check=False)
+        return f"Ran {cmd}"
 
     def _install_skill(self, tool: Tool, target: str) -> str:
         raw_source = tool.install.get("source", "")
@@ -63,5 +78,10 @@ class Installer:
     def _run_or_print(self, command: str) -> str:
         if self.dry_run:
             return f"Would run: {command}"
-        print(f"\n→ Run this command to install:\n\n  {command}\n")
+        print(f"\n→ {command}\n")
+        if command.startswith("grok mcp add"):
+            result = subprocess.run(command, shell=True, capture_output=True, text=True)
+            if result.returncode == 0:
+                return f"Installed: {command}"
+            return f"Failed ({result.returncode}): {result.stderr.strip() or result.stdout.strip()}"
         return command

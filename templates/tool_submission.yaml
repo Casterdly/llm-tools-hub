@@ -1,0 +1,12 @@
+# Fill in and submit: python -m llm_tools_hub publish submissions/my-tool.yaml
+id: mcp-example
+name: Example MCP Server
+type: mcp
+license: MIT
+description: What this tool does for LLM agents.
+repo: https://github.com/org/repo
+tags: [example]
+targets: [grok, cursor]
+install_method: npx
+install_package: "@scope/package"
+grok_command: "grok mcp add example -- npx -y @scope/package"

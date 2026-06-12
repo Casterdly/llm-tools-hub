@@ -11,6 +11,7 @@ from pathlib import Path
 from .bundles import BundleInstaller, load_bundles
 from .catalog import load_catalog
 from .installer import Installer
+from .publish import create_blank_submission, load_draft, scaffold_submission
 from .site_gen import generate_site
 
 
@@ -67,6 +68,20 @@ def cmd_install_essentials(args: argparse.Namespace) -> None:
         print("  Or run with --dry-run to preview first.")
 
 
+def cmd_publish(args: argparse.Namespace) -> None:
+    if args.scaffold:
+        path = create_blank_submission(Path(args.output or "submissions"), args.scaffold, args.name or args.scaffold)
+        print(f"Created draft: {path}")
+        print(f"Edit it, then: python -m llm_tools_hub publish {path}")
+        return
+    draft = load_draft(Path(args.file))
+    out = scaffold_submission(draft)
+    print(f"\n✓ Submission package: {out}")
+    print(f"  - tool_entry.yaml   (append to catalog/tools.yaml)")
+    print(f"  - PULL_REQUEST.md   (PR body)")
+    print(f"  - catalog_patch.yaml")
+
+
 def cmd_generate_site(args: argparse.Namespace) -> None:
     path = generate_site()
     print(f"Generated {path}")
@@ -108,6 +123,13 @@ def main() -> None:
     sp.add_argument("--path", default=None, help="Filesystem MCP root path")
     sp.add_argument("--dry-run", action="store_true")
     sp.set_defaults(func=cmd_install_essentials)
+
+    sp = sub.add_parser("publish", help="Scaffold a new tool submission for PR")
+    sp.add_argument("file", nargs="?", default=None, help="Filled submission YAML")
+    sp.add_argument("--scaffold", default=None, help="Create blank draft by tool id")
+    sp.add_argument("--name", default=None, help="Display name for --scaffold")
+    sp.add_argument("--output", default="submissions")
+    sp.set_defaults(func=cmd_publish)
 
     sp = sub.add_parser("generate-site", help="Build browse/download page")
     sp.add_argument("--open", action="store_true")
